@@ -2,19 +2,21 @@
 "use strict";
 
 /* ============================================
-   ANDISHA MOBILE V1.0
-   بهینه‌سازی شهرک هوشمند برای موبایل
-   مستقل از موتور بازی و سیستم امتیازدهی
+   ANDISHA MOBILE V1.1
+   Mobile Touch & Layout Upgrade
+   مستقل از موتور اصلی بازی
    ============================================ */
 
 (function () {
-  if (window.__ANDISHA_MOBILE_V10__) return;
-  window.__ANDISHA_MOBILE_V10__ = true;
+  if (window.__ANDISHA_MOBILE_V11__) return;
+  window.__ANDISHA_MOBILE_V11__ = true;
 
   const css = `
+
   @media screen and (max-width: 700px) {
 
     html, body {
+      width: 100%;
       max-width: 100%;
       overflow-x: hidden !important;
     }
@@ -25,10 +27,10 @@
       box-sizing: border-box !important;
       padding-left: 8px !important;
       padding-right: 8px !important;
-      padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important;
+      padding-bottom: calc(165px + env(safe-area-inset-bottom)) !important;
     }
 
-    /* صفحه دنیای فانتزی */
+    /* دنیای فانتزی */
     #andisha-fantasy-world {
       width: 100% !important;
       max-width: 100vw !important;
@@ -37,11 +39,11 @@
       overflow-y: auto !important;
       box-sizing: border-box !important;
       padding: 8px !important;
-      padding-bottom: calc(35px + env(safe-area-inset-bottom)) !important;
+      padding-bottom: calc(30px + env(safe-area-inset-bottom)) !important;
       -webkit-overflow-scrolling: touch;
     }
 
-    /* جزیره اصلی */
+    /* جزیره */
     #andisha-fantasy-world .fw40-island {
       width: 100% !important;
       max-width: 100% !important;
@@ -49,9 +51,9 @@
       min-height: auto !important;
       height: auto !important;
       margin: 0 auto !important;
-      padding: 14px 10px 24px !important;
+      padding: 14px 10px 22px !important;
       box-sizing: border-box !important;
-      border-radius: 28px !important;
+      border-radius: 26px !important;
       overflow: visible !important;
     }
 
@@ -59,40 +61,39 @@
     #andisha-fantasy-world .fw40-buildings {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 12px !important;
+      gap: 10px !important;
       width: 100% !important;
       max-width: 100% !important;
       box-sizing: border-box !important;
-      align-items: stretch !important;
     }
 
     #andisha-fantasy-world .fw40-building {
       width: 100% !important;
       min-width: 0 !important;
-      min-height: 155px !important;
+      min-height: 145px !important;
       height: auto !important;
       margin: 0 !important;
-      padding: 12px 8px !important;
+      padding: 10px 7px !important;
       box-sizing: border-box !important;
-      border-radius: 22px !important;
+      border-radius: 20px !important;
       overflow: hidden !important;
-      font-size: 13px !important;
       touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     #andisha-fantasy-world .fw40-building-icon {
-      font-size: 34px !important;
+      font-size: 32px !important;
       line-height: 1.4 !important;
     }
 
     #andisha-fantasy-world .fw40-building strong {
       display: block !important;
-      font-size: 14px !important;
-      line-height: 1.6 !important;
+      font-size: 13px !important;
+      line-height: 1.7 !important;
     }
 
     #andisha-fantasy-world .fw40-building small {
-      font-size: 11px !important;
+      font-size: 10px !important;
       line-height: 1.6 !important;
     }
 
@@ -101,42 +102,44 @@
       line-height: 1.5 !important;
     }
 
-    /* برج و کارت‌های ویژه */
-    #andisha-fantasy-world .fw40-building[data-zone-index="4"] {
+    /* برج */
+    #andisha-fantasy-world
+    .fw40-building[data-zone-index="4"] {
       grid-column: 1 / -1 !important;
-      min-height: 170px !important;
+      min-height: 150px !important;
     }
 
     /* کنترل حرکت قهرمان */
     #andisha-city-controls-v51 {
-      width: 100% !important;
-      max-width: 240px !important;
-      margin: 18px auto 8px !important;
-      display: grid !important;
-      justify-content: center !important;
+      width: min(100%, 230px) !important;
+      max-width: 230px !important;
+      margin: 14px auto !important;
       gap: 7px !important;
       box-sizing: border-box !important;
+      z-index: 40 !important;
     }
 
     #andisha-city-controls-v51 button {
-      width: 58px !important;
-      height: 58px !important;
-      min-width: 58px !important;
-      min-height: 58px !important;
-      border-radius: 17px !important;
-      font-size: 23px !important;
-      touch-action: none !important;
+      width: 54px !important;
+      height: 54px !important;
+      min-width: 54px !important;
+      min-height: 54px !important;
+      border-radius: 16px !important;
+      font-size: 22px !important;
+      touch-action: manipulation !important;
+      -webkit-tap-highlight-color: transparent;
       user-select: none !important;
       -webkit-user-select: none !important;
     }
 
-    /* پنل نزدیک‌ترین ساختمان */
+    /* پنل ساختمان نزدیک */
     #andisha-city-nearby-v51 {
-      max-width: calc(100% - 16px) !important;
+      width: calc(100% - 16px) !important;
+      max-width: 360px !important;
       box-sizing: border-box !important;
       margin-left: auto !important;
       margin-right: auto !important;
-      z-index: 30 !important;
+      z-index: 50 !important;
     }
 
     /* قهرمان */
@@ -145,26 +148,60 @@
       z-index: 20 !important;
     }
 
-    /* دکمه‌های لمسی */
+    /* دکمه ورود به دنیای فانتزی */
+    #andisha-city-launcher {
+      right: 10px !important;
+      bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+      max-width: 145px !important;
+      z-index: 99990 !important;
+      touch-action: manipulation;
+    }
+
+    /* پنل موسیقی */
+    #andishaMusicStudio {
+      left: 8px !important;
+      bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+      width: min(190px, calc(50vw - 14px)) !important;
+      max-width: 190px !important;
+      max-height: 34dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+      border-radius: 16px !important;
+      z-index: 99980 !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #andishaMusicStudio button,
+    #andishaMusicStudio select {
+      max-width: 100% !important;
+      font-size: 12px !important;
+      touch-action: manipulation;
+    }
+
+    #andishaMusicStudio input {
+      max-width: 100% !important;
+    }
+
+    /* دکمه‌های داخل جهان */
     #andisha-fantasy-world button {
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* جلوگیری از بیرون‌زدگی محتوا */
-    #andisha-fantasy-world * {
-      box-sizing: border-box;
-      max-width: 100%;
-    }
+    /* نمایشگرهای باریک */
+    @media screen and (max-width: 380px) {
 
-    /* نمایش بهتر در گوشی‌های باریک */
-    @media (max-width: 380px) {
       #andisha-fantasy-world .fw40-buildings {
-        gap: 8px !important;
+        gap: 7px !important;
       }
 
       #andisha-fantasy-world .fw40-building {
-        min-height: 140px !important;
-        padding: 9px 5px !important;
+        min-height: 132px !important;
+        padding: 8px 5px !important;
+      }
+
+      #andisha-fantasy-world .fw40-building-icon {
+        font-size: 28px !important;
       }
 
       #andisha-fantasy-world .fw40-building strong {
@@ -172,20 +209,42 @@
       }
 
       #andisha-city-controls-v51 button {
-        width: 52px !important;
-        height: 52px !important;
-        min-width: 52px !important;
-        min-height: 52px !important;
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        min-height: 50px !important;
+      }
+
+      #andishaMusicStudio {
+        width: 165px !important;
       }
     }
+
   }
+
+  @media screen and (max-width: 700px) and (orientation: landscape) {
+
+    #andisha-fantasy-world {
+      max-height: 100dvh !important;
+    }
+
+    #andisha-fantasy-world .fw40-building {
+      min-height: 115px !important;
+    }
+
+    #andishaMusicStudio {
+      max-height: 42dvh !important;
+    }
+
+  }
+
   `;
 
   const style = document.createElement("style");
-  style.id = "andisha-mobile-v10-style";
+  style.id = "andisha-mobile-v11-style";
   style.textContent = css;
   document.head.appendChild(style);
 
-  console.log("ANDISHA MOBILE V1.0 READY");
+  console.log("ANDISHA MOBILE V1.1 READY");
 
 })();
