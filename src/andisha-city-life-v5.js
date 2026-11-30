@@ -2,19 +2,20 @@
 "use strict";
 
 /* =========================================================
-   ANDISHA CITY LIFE V5.4
-   Responsive Hero + Accurate Building Detection
+   ANDISHA CITY LIFE V5.5
+   Smooth Touch Movement
+   Responsive Hero + Building Detection
    Compatible with Fantasy World V4.0
    ========================================================= */
 
 (function () {
 
-  if (window.__ANDISHA_CITY_LIFE_V54__) return;
+  if (window.__ANDISHA_CITY_LIFE_V55__) return;
 
   const world = document.getElementById("andisha-fantasy-world");
 
   if (!world) {
-    console.warn("ANDISHA V5.4: World not found.");
+    console.warn("ANDISHA V5.5: World not found.");
     return;
   }
 
@@ -22,7 +23,7 @@
   const buildingsArea = world.querySelector(".fw40-buildings");
 
   if (!island || !buildingsArea) {
-    console.warn("ANDISHA V5.4: Buildings area not found.");
+    console.warn("ANDISHA V5.5: Buildings area not found.");
     return;
   }
 
@@ -31,11 +32,11 @@
   );
 
   if (buildings.length !== 5) {
-    console.warn("ANDISHA V5.4: Five buildings required.");
+    console.warn("ANDISHA V5.5: Five buildings required.");
     return;
   }
 
-  window.__ANDISHA_CITY_LIFE_V54__ = true;
+  window.__ANDISHA_CITY_LIFE_V55__ = true;
 
   const names = [
     "فروشگاه جادویی",
@@ -55,21 +56,27 @@
 
   const avatars = ["🧑‍🚀", "🧙‍♂️", "🦸", "🧝‍♀️", "👩‍🚀"];
 
-  const STEP = 2.8;
+  const SPEED = 190;
   const NEAR_DISTANCE = 65;
 
   let x = 50;
   let y = 88;
-  let currentBuilding = null;
-  let moveTimer = null;
 
-  /* ---------- Remove previous versions ---------- */
+  let currentBuilding = null;
+  let activeDirection = null;
+  let animationFrame = null;
+  let lastFrameTime = 0;
+  let lastCheckTime = 0;
+  let activePointerId = null;
+
+  /* ---------- Remove old styles ---------- */
 
   [
     "andisha-city-life-v51-style",
     "andisha-city-life-v52-style",
     "andisha-city-life-v53-style",
     "andisha-city-life-v54-style",
+    "andisha-city-life-v55-style",
     "andisha-city-hero-v51",
     "andisha-city-controls-v51",
     "andisha-city-nearby-v51",
@@ -82,7 +89,7 @@
   /* ---------- Styles ---------- */
 
   const style = document.createElement("style");
-  style.id = "andisha-city-life-v54-style";
+  style.id = "andisha-city-life-v55-style";
 
   style.textContent = `
 
@@ -106,11 +113,11 @@
       pointer-events: none;
       transform: translate(-50%, -50%);
       filter: drop-shadow(0 6px 4px #102d4666);
-      transition: left .12s linear, top .12s linear;
-      animation: andishaHeroFloat54 1.5s ease-in-out infinite;
+      will-change: left, top;
+      animation: andishaHeroFloat55 1.5s ease-in-out infinite;
     }
 
-    @keyframes andishaHeroFloat54 {
+    @keyframes andishaHeroFloat55 {
       0%,100% { margin-top: 0; }
       50% { margin-top: -5px; }
     }
@@ -167,9 +174,9 @@
       width: max-content;
       margin: 10px auto 8px;
       display: grid;
-      grid-template-columns: repeat(3,43px);
-      grid-template-rows: repeat(2,43px);
-      gap: 5px;
+      grid-template-columns: repeat(3,46px);
+      grid-template-rows: repeat(2,46px);
+      gap: 6px;
       direction: ltr;
       touch-action: none;
       user-select: none;
@@ -177,8 +184,8 @@
     }
 
     #andisha-city-controls-v51 button {
-      width: 43px;
-      height: 43px;
+      width: 46px;
+      height: 46px;
       padding: 0;
       border: 2px solid #fff;
       border-radius: 13px;
@@ -189,12 +196,15 @@
       font-weight: 900;
       cursor: pointer;
       touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    #andisha-city-controls-v51 button:active {
+    #andisha-city-controls-v51 button.active {
       transform: translateY(3px);
       box-shadow: 0 1px 0 #222e70;
+      background: linear-gradient(145deg,#6442c9,#253783);
     }
 
     #andisha-city-controls-v51 [data-dir="up"] {
@@ -219,18 +229,13 @@
 
     @media(max-width:370px) {
       #andisha-city-controls-v51 {
-        grid-template-columns: repeat(3,39px);
-        grid-template-rows: repeat(2,39px);
+        grid-template-columns: repeat(3,42px);
+        grid-template-rows: repeat(2,42px);
       }
 
       #andisha-city-controls-v51 button {
-        width: 39px;
-        height: 39px;
-      }
-
-      #andisha-city-nearby-v51 {
-        gap: 5px;
-        font-size: 11px;
+        width: 42px;
+        height: 42px;
       }
 
       #andisha-city-hero-v51 {
@@ -279,7 +284,7 @@
   info.appendChild(enterButton);
   island.appendChild(info);
 
-  /* ---------- Movement controls ---------- */
+  /* ---------- Controls ---------- */
 
   const controls = document.createElement("div");
   controls.id = "andisha-city-controls-v51";
@@ -372,7 +377,7 @@
       const dx = closestX - hx;
       const dy = closestY - hy;
 
-      const distance = Math.sqrt(dx * dx + dy * dy);
+      const distance = Math.hypot(dx, dy);
 
       if (distance < nearestDistance) {
         nearestDistance = distance;
@@ -387,59 +392,143 @@
     }
   }
 
-  /* ---------- Movement ---------- */
+  /* ---------- Smooth movement engine ---------- */
 
-  function move(direction) {
-    if (!isWorldOpen()) return;
+  function stopMoving() {
+    activeDirection = null;
+    lastFrameTime = 0;
 
-    if (direction === "up") y -= STEP;
-    if (direction === "down") y += STEP;
-    if (direction === "left") x -= STEP;
-    if (direction === "right") x += STEP;
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
 
-    x = Math.max(4, Math.min(96, x));
+    controls.querySelectorAll("button").forEach(function (button) {
+      button.classList.remove("active");
+    });
+  }
+
+  function movementFrame(timestamp) {
+    if (!activeDirection || !isWorldOpen()) {
+      stopMoving();
+      return;
+    }
+
+    if (!lastFrameTime) {
+      lastFrameTime = timestamp;
+    }
+
+    const delta = Math.min(
+      (timestamp - lastFrameTime) / 1000,
+      0.04
+    );
+
+    lastFrameTime = timestamp;
+
+    const rect = buildingsArea.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) {
+      animationFrame = requestAnimationFrame(movementFrame);
+      return;
+    }
+
+    const distance = SPEED * delta;
+
+    const horizontalStep = (distance / rect.width) * 100;
+    const verticalStep = (distance / rect.height) * 100;
+
+    if (activeDirection === "up") y -= verticalStep;
+    if (activeDirection === "down") y += verticalStep;
+    if (activeDirection === "left") x -= horizontalStep;
+    if (activeDirection === "right") x += horizontalStep;
+
+    x = Math.max(3, Math.min(97, x));
     y = Math.max(3, Math.min(97, y));
 
     updateHero();
-    checkNearby();
+
+    if (timestamp - lastCheckTime > 90) {
+      checkNearby();
+      lastCheckTime = timestamp;
+    }
+
+    animationFrame = requestAnimationFrame(movementFrame);
   }
 
-  function stopMoving() {
-    if (moveTimer !== null) {
-      clearInterval(moveTimer);
-      moveTimer = null;
+  function startMoving(direction, button) {
+    if (!isWorldOpen()) return;
+
+    stopMoving();
+
+    activeDirection = direction;
+
+    if (button) {
+      button.classList.add("active");
     }
+
+    lastFrameTime = 0;
+    animationFrame = requestAnimationFrame(movementFrame);
   }
+
+  /* ---------- Touch controls ---------- */
 
   controls.querySelectorAll("button[data-dir]").forEach(
     function (button) {
-      const direction = button.dataset.dir;
 
       button.addEventListener("pointerdown", function (event) {
         event.preventDefault();
 
         if (!isWorldOpen()) return;
 
-        stopMoving();
-        move(direction);
+        activePointerId = event.pointerId;
 
-        moveTimer = window.setInterval(function () {
-          move(direction);
-        }, 140);
+        try {
+          button.setPointerCapture(event.pointerId);
+        } catch (error) {}
+
+        startMoving(button.dataset.dir, button);
       });
 
-      button.addEventListener("pointerup", stopMoving);
-      button.addEventListener("pointercancel", stopMoving);
-      button.addEventListener("pointerleave", stopMoving);
-      button.addEventListener("lostpointercapture", stopMoving);
+      button.addEventListener("pointerup", function (event) {
+        if (event.pointerId === activePointerId) {
+          activePointerId = null;
+          stopMoving();
+        }
+      });
+
+      button.addEventListener("pointercancel", function () {
+        activePointerId = null;
+        stopMoving();
+      });
+
+      button.addEventListener("lostpointercapture", function () {
+        activePointerId = null;
+        stopMoving();
+      });
     }
   );
 
-  window.addEventListener("pointerup", stopMoving);
-  window.addEventListener("pointercancel", stopMoving);
+  window.addEventListener("pointerup", function () {
+    if (activePointerId !== null) {
+      activePointerId = null;
+      stopMoving();
+    }
+  });
+
   window.addEventListener("blur", stopMoving);
 
-  /* ---------- Keyboard ---------- */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopMoving();
+  });
+
+  /* ---------- Keyboard controls ---------- */
+
+  const keyDirections = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right"
+  };
 
   document.addEventListener("keydown", function (event) {
     if (!isWorldOpen()) return;
@@ -455,22 +544,24 @@
       return;
     }
 
-    const keys = {
-      ArrowUp: "up",
-      ArrowDown: "down",
-      ArrowLeft: "left",
-      ArrowRight: "right"
-    };
+    const direction = keyDirections[event.key];
 
-    const direction = keys[event.key];
+    if (!direction) return;
 
-    if (direction) {
-      event.preventDefault();
-      move(direction);
+    event.preventDefault();
+
+    if (activeDirection !== direction) {
+      startMoving(direction, null);
     }
   });
 
-  /* ---------- Enter mission ---------- */
+  document.addEventListener("keyup", function (event) {
+    if (keyDirections[event.key]) {
+      stopMoving();
+    }
+  });
+
+  /* ---------- Enter building ---------- */
 
   function enterBuilding() {
     if (!currentBuilding || !isWorldOpen()) return;
@@ -519,17 +610,15 @@
       ) {
         hero.textContent = avatars[avatarIndex];
       }
-    } catch (error) {
-      // Keep current avatar.
-    }
+    } catch (error) {}
   }
 
   /* ---------- Refresh ---------- */
 
   function refresh() {
     if (!isWorldOpen()) {
-      hideNearby();
       stopMoving();
+      hideNearby();
       return;
     }
 
@@ -547,7 +636,7 @@
 
   if (avatarButton) {
     avatarButton.addEventListener("click", function () {
-      window.setTimeout(refreshAvatar, 50);
+      setTimeout(refreshAvatar, 50);
     });
   }
 
@@ -572,6 +661,7 @@
   window.andishaCityLifeRefresh = refresh;
 
   window.andishaCityLifeResetPosition = function () {
+    stopMoving();
     x = 50;
     y = 88;
     updateHero();
@@ -580,6 +670,6 @@
 
   updateHero();
 
-  console.log("ANDISHA CITY LIFE V5.4 READY");
+  console.log("ANDISHA CITY LIFE V5.5 READY");
 
 })();
