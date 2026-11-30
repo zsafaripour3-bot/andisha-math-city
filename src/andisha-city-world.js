@@ -3,16 +3,15 @@
 
 /* =========================================================
    ANDISHA SMART CITY
-   FANTASY WORLD V4.0
-   Magical 3D Island Edition
-   Independent visual expansion
-   Preserves main game, scores, missions and audio
+   FANTASY WORLD V6.1
+   MAGICAL 3D BUILDINGS EDITION
+   Visual upgrade - preserves game logic and APIs
    ========================================================= */
 
 (function () {
 
-  if (window.__ANDISHA_FANTASY_WORLD_V40__) return;
-  window.__ANDISHA_FANTASY_WORLD_V40__ = true;
+  if (window.__ANDISHA_FANTASY_WORLD_V61__) return;
+  window.__ANDISHA_FANTASY_WORLD_V61__ = true;
 
   const zones = [
     {
@@ -21,9 +20,7 @@
       icon: "🛍️",
       color: "#ffad45",
       light: "#fff0c8",
-      desc: "راز تخفیف‌ها را کشف کن",
-      mission: "مأموریت خرید هوشمند",
-      reward: "نشان خریداری دانا"
+      desc: "راز تخفیف‌ها را کشف کن"
     },
     {
       name: "آشپزخانه شگفتی‌ها",
@@ -31,9 +28,7 @@
       icon: "🍳",
       color: "#22cda7",
       light: "#c9fff0",
-      desc: "جادوی تناسب را بیاموز",
-      mission: "مأموریت آشپز کوچک",
-      reward: "نشان استاد تناسب"
+      desc: "جادوی تناسب را بیاموز"
     },
     {
       name: "بانک گنجینه‌ها",
@@ -41,9 +36,7 @@
       icon: "🏦",
       color: "#579cff",
       light: "#d7eaff",
-      desc: "گنج درصدها را پیدا کن",
-      mission: "مأموریت نگهبان گنج",
-      reward: "نشان نابغه درصد"
+      desc: "گنج درصدها را پیدا کن"
     },
     {
       name: "سرزمین اندازه‌ها",
@@ -51,9 +44,7 @@
       icon: "🗺️",
       color: "#aa83ff",
       light: "#eadfff",
-      desc: "مسیرهای ناشناخته را بپیمای",
-      mission: "مأموریت نقشه‌خوان",
-      reward: "نشان کاشف سرزمین"
+      desc: "مسیرهای ناشناخته را بپیمای"
     },
     {
       name: "برج افسانه‌ای",
@@ -61,9 +52,7 @@
       icon: "🏰",
       color: "#f16da4",
       light: "#ffe0ed",
-      desc: "چالش نهایی قهرمانان",
-      mission: "مأموریت قهرمان اندیشا",
-      reward: "نشان قهرمان افسانه‌ای"
+      desc: "چالش نهایی قهرمانان"
     }
   ];
 
@@ -79,9 +68,9 @@
 
   const worldId = "andisha-fantasy-world";
   const launcherId = "andisha-fantasy-launcher";
-  const styleId = "andisha-fantasy-v40-style";
+  const styleId = "andisha-fantasy-v61-style";
 
-  /* ---------- Remove previous visual layers ---------- */
+  /* ---------- Clean previous visual layers ---------- */
 
   [
     "andisha-city-launcher",
@@ -91,7 +80,8 @@
     "andisha-fantasy-world",
     "andisha-fantasy-v30-style",
     "andisha-fantasy-v31-style",
-    "andisha-fantasy-v40-style"
+    "andisha-fantasy-v40-style",
+    "andisha-fantasy-v61-style"
   ].forEach(function (id) {
     const element = document.getElementById(id);
     if (element) element.remove();
@@ -146,7 +136,9 @@
     }
   }
 
-  /* ---------- Styles ---------- */
+  /* =====================================================
+     V6.1 - MAGICAL 3D VISUAL DESIGN
+     ===================================================== */
 
   const style = document.createElement("style");
   style.id = styleId;
@@ -160,7 +152,7 @@
     font-family: inherit;
   }
 
-  /* MAIN LAUNCHER */
+  /* LAUNCHER */
 
   #${launcherId} {
     position: fixed;
@@ -174,23 +166,23 @@
     border: 2px solid #fff;
     border-radius: 20px;
     color: #fff;
-    background: linear-gradient(135deg,#9b65ff,#3544a7);
+    background: linear-gradient(135deg,#a66aff,#3544a7);
     box-shadow:
       0 6px 0 #30215f,
       0 12px 28px #17255466;
     font-size: 14px;
     font-weight: 1000;
     cursor: pointer;
-    animation: fw40Launcher 3s ease-in-out infinite;
+    animation: fw61Launcher 3s ease-in-out infinite;
     -webkit-tap-highlight-color: transparent;
   }
 
-  @keyframes fw40Launcher {
+  @keyframes fw61Launcher {
     0%,100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
   }
 
-  /* WORLD BACKGROUND */
+  /* WORLD */
 
   #${worldId} {
     position: fixed;
@@ -204,28 +196,22 @@
     background:
       radial-gradient(ellipse at 50% 12%,#8ca5ff 0%,transparent 35%),
       radial-gradient(ellipse at 10% 70%,#6e54bd 0%,transparent 35%),
-      linear-gradient(180deg,#17275f 0%,#314b91 48%,#152554 100%);
+      linear-gradient(180deg,#17275f,#314b91 48%,#152554);
     isolation: isolate;
     overscroll-behavior: contain;
   }
 
   #${worldId}.open {
     display: block;
-    animation: fw40Appear .45s ease;
+    animation: fw61Appear .45s ease;
   }
 
-  @keyframes fw40Appear {
-    from {
-      opacity: 0;
-      transform: scale(.97);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+  @keyframes fw61Appear {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
   }
 
-  /* SKY DECORATIONS */
+  /* SKY */
 
   #${worldId} .fw40-sky {
     position: fixed;
@@ -243,12 +229,11 @@
       radial-gradient(3px 3px at 80% 18%,#fff 50%,transparent 100%),
       radial-gradient(2px 2px at 65% 42%,#fff 50%,transparent 100%),
       radial-gradient(3px 3px at 25% 52%,#fff 50%,transparent 100%),
-      radial-gradient(2px 2px at 92% 70%,#fff 50%,transparent 100%),
-      radial-gradient(2px 2px at 43% 85%,#fff 50%,transparent 100%);
-    animation: fw40Twinkle 4s ease-in-out infinite alternate;
+      radial-gradient(2px 2px at 92% 70%,#fff 50%,transparent 100%);
+    animation: fw61Twinkle 4s ease-in-out infinite alternate;
   }
 
-  @keyframes fw40Twinkle {
+  @keyframes fw61Twinkle {
     from { opacity: .35; }
     to { opacity: 1; }
   }
@@ -261,9 +246,7 @@
     height: 65px;
     border-radius: 50%;
     background: #fff3bb;
-    box-shadow:
-      0 0 20px #fff3bb88,
-      0 0 55px #fff3bb55;
+    box-shadow: 0 0 20px #fff3bb88,0 0 55px #fff3bb55;
   }
 
   #${worldId} .fw40-cloud {
@@ -273,7 +256,7 @@
     border-radius: 30px;
     background: #ffffff25;
     filter: blur(1px);
-    animation: fw40Cloud 18s linear infinite;
+    animation: fw61Cloud 18s linear infinite;
   }
 
   #${worldId} .fw40-cloud:before,
@@ -309,7 +292,7 @@
     animation-duration: 23s;
   }
 
-  @keyframes fw40Cloud {
+  @keyframes fw61Cloud {
     from { transform: translateX(0); }
     to { transform: translateX(125vw); }
   }
@@ -341,9 +324,7 @@
     color: #fff0b0;
     font-size: clamp(25px,6vw,38px);
     font-weight: 1000;
-    text-shadow:
-      0 3px 0 #a46a42,
-      0 7px 18px #ffcf6d66;
+    text-shadow: 0 3px 0 #a46a42,0 7px 18px #ffcf6d66;
   }
 
   #${worldId} .fw40-subtitle {
@@ -365,9 +346,7 @@
     border: 1px solid #ffffff55;
     border-radius: 24px;
     background: linear-gradient(135deg,#ffffff30,#ffffff0b);
-    box-shadow:
-      inset 0 1px 0 #ffffff55,
-      0 12px 30px #07133e55;
+    box-shadow: inset 0 1px 0 #ffffff55,0 12px 30px #07133e55;
     backdrop-filter: blur(9px);
   }
 
@@ -380,11 +359,8 @@
     justify-content: center;
     border: 2px solid #fff;
     border-radius: 23px;
-    color: #453274;
     background: linear-gradient(145deg,#fff1ad,#e7a5ff);
-    box-shadow:
-      0 6px 0 #8761c0,
-      0 10px 18px #0003;
+    box-shadow: 0 6px 0 #8761c0,0 10px 18px #0003;
     font-size: 42px;
   }
 
@@ -508,7 +484,7 @@
 
   #${worldId} .fw40-island {
     position: relative;
-    padding: 22px 13px 25px;
+    padding: 25px 14px 29px;
     border: 2px solid #b8e9ff;
     border-radius: 35px;
     background:
@@ -538,119 +514,191 @@
     color: #fff2a8;
     font-size: 29px;
     text-shadow: 0 0 15px #fff;
-    animation: fw40Sparkle 2s ease-in-out infinite alternate;
+    animation: fw61Sparkle 2s ease-in-out infinite alternate;
+    pointer-events: none;
   }
 
-  @keyframes fw40Sparkle {
+  @keyframes fw61Sparkle {
     from { transform: scale(.8) rotate(0); opacity: .55; }
     to { transform: scale(1.2) rotate(25deg); opacity: 1; }
   }
 
-  /* BUILDINGS */
+  /* BUILDING GRID */
 
   #${worldId} .fw40-buildings {
     position: relative;
     z-index: 2;
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 19px 13px;
+    gap: 22px 14px;
   }
+
+  /* 3D BUILDING */
 
   #${worldId} .fw40-building {
     position: relative;
+    z-index: 1;
     min-width: 0;
-    min-height: 184px;
-    padding: 13px 7px 12px;
-    overflow: hidden;
-    border: 2px solid #ffffff;
-    border-radius: 23px;
+    min-height: 195px;
+    padding: 17px 8px 15px;
+    overflow: visible;
+    border: 2px solid #fff;
+    border-radius: 22px;
     color: #26345d;
-    background: linear-gradient(150deg,#fff,#e9efff);
+    background:
+      linear-gradient(145deg,#ffffff 0%,#f4f5ff 55%,#dce5ff 100%);
     box-shadow:
-      0 8px 0 #233b65,
-      0 13px 19px #07183e55;
+      0 9px 0 #233b65,
+      0 14px 20px #07183e55,
+      inset 0 2px 5px #ffffff;
     font-family: inherit;
     text-align: center;
     cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease;
+    transition:
+      transform .25s ease,
+      box-shadow .25s ease,
+      filter .25s ease;
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Roof */
+
+  #${worldId} .fw40-building-roof {
+    position: absolute;
+    top: -13px;
+    left: 12%;
+    width: 76%;
+    height: 23px;
+    z-index: 2;
+    border: 2px solid #fff;
+    border-radius: 13px 13px 5px 5px;
+    background: linear-gradient(
+      135deg,
+      var(--fw-color),
+      var(--fw-light)
+    );
+    box-shadow:
+      0 5px 0 color-mix(in srgb,var(--fw-color),#24345e 30%),
+      0 7px 12px #0003,
+      inset 0 2px 3px #ffffffaa;
+    transform: perspective(90px) rotateX(10deg);
+  }
+
+  /* Light strip */
+
+  #${worldId} .fw40-building-top {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    right: 8px;
+    height: 7px;
+    border-radius: 10px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--fw-color),
+      #fff,
+      var(--fw-color),
+      transparent
+    );
+    box-shadow: 0 0 12px var(--fw-color);
+  }
+
+  /* Side depth */
 
   #${worldId} .fw40-building:before {
     content: "";
     position: absolute;
-    top: -37px;
-    right: -23px;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: var(--fw-light);
-    opacity: .9;
+    top: 15px;
+    right: -8px;
+    bottom: -7px;
+    width: 10px;
+    z-index: -1;
+    border-radius: 0 12px 12px 0;
+    background: color-mix(in srgb,var(--fw-color),#293b67 40%);
+    transform: skewY(18deg);
   }
+
+  /* Magical light */
 
   #${worldId} .fw40-building:after {
-    content: "";
+    content: "✦";
     position: absolute;
-    left: -25px;
-    bottom: -34px;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
+    top: 16px;
+    right: 12px;
+    color: var(--fw-color);
+    font-size: 17px;
+    text-shadow: 0 0 9px var(--fw-color);
+    animation: fw61Light 2.5s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes fw61Light {
+    from { opacity: .3; transform: scale(.8) rotate(0); }
+    to { opacity: 1; transform: scale(1.25) rotate(30deg); }
+  }
+
+  /* Building windows */
+
+  #${worldId} .fw40-building-windows {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 13px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+  }
+
+  #${worldId} .fw40-building-windows i {
+    width: 9px;
+    height: 13px;
+    border-radius: 5px 5px 2px 2px;
     background: var(--fw-light);
-    opacity: .65;
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 7px var(--fw-color);
   }
 
-  #${worldId} .fw40-building:active {
-    transform: translateY(5px) scale(.98);
-    box-shadow: 0 3px 0 #233b65,0 6px 12px #07183e55;
-  }
-
-  #${worldId} .fw40-building:focus-visible {
-    outline: 3px solid #ffe58d;
-    outline-offset: 4px;
-  }
-
-  #${worldId} .fw40-building-top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 9px;
-    background: var(--fw-color);
-  }
+  /* Building icon */
 
   #${worldId} .fw40-building-icon {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: flex;
-    width: 79px;
-    height: 79px;
-    margin: 7px auto 10px;
+    width: 77px;
+    height: 77px;
+    margin: 9px auto 12px;
     align-items: center;
     justify-content: center;
-    border: 2px solid #ffffff;
+    border: 3px solid #fff;
     border-radius: 25px;
-    background: linear-gradient(145deg,var(--fw-light),#ffffff);
+    background: linear-gradient(
+      145deg,
+      var(--fw-light),
+      #ffffff 75%
+    );
     box-shadow:
-      0 7px 0 #00000018,
-      0 11px 16px #00000018,
-      inset 0 2px 5px #ffffff;
-    font-size: 44px;
-    animation: fw40BuildingFloat 3s ease-in-out infinite;
+      0 7px 0 color-mix(in srgb,var(--fw-color),#35466e 30%),
+      0 12px 18px #0002,
+      inset 0 3px 7px #ffffff;
+    font-size: 43px;
+    animation: fw61BuildingFloat 3s ease-in-out infinite;
   }
 
   #${worldId} .fw40-building:nth-child(even) .fw40-building-icon {
     animation-delay: .6s;
   }
 
-  @keyframes fw40BuildingFloat {
+  @keyframes fw61BuildingFloat {
     0%,100% { transform: translateY(0) rotate(-2deg); }
     50% { transform: translateY(-6px) rotate(2deg); }
   }
 
+  /* Building title */
+
   #${worldId} .fw40-building strong {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: block;
     font-size: 13px;
     font-weight: 1000;
@@ -658,7 +706,7 @@
 
   #${worldId} .fw40-building small {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: block;
     margin-top: 5px;
     color: #66718e;
@@ -667,7 +715,7 @@
 
   #${worldId} .fw40-status {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: inline-block;
     margin-top: 9px;
     padding: 5px 10px;
@@ -678,9 +726,41 @@
     font-weight: 1000;
   }
 
+  /* Touch / hover */
+
+  #${worldId} .fw40-building:active {
+    transform: translateY(6px) scale(.97);
+    box-shadow:
+      0 3px 0 #233b65,
+      0 6px 12px #07183e55;
+  }
+
+  @media (hover:hover) {
+    #${worldId} .fw40-building:hover {
+      z-index: 5;
+      transform: translateY(-7px) scale(1.025);
+      filter: brightness(1.04);
+      box-shadow:
+        0 12px 0 #233b65,
+        0 18px 28px #07183e66,
+        0 0 23px var(--fw-color);
+    }
+  }
+
+  #${worldId} .fw40-building:focus-visible {
+    outline: 3px solid #ffe58d;
+    outline-offset: 5px;
+  }
+
+  /* Completed */
+
   #${worldId} .fw40-building.done {
     border-color: #ffe18a;
     background: linear-gradient(145deg,#fff8d8,#fff);
+    box-shadow:
+      0 9px 0 #8c7440,
+      0 14px 20px #07183e55,
+      0 0 16px #ffe18a77;
   }
 
   #${worldId} .fw40-building.done .fw40-status {
@@ -688,38 +768,60 @@
     background: #c8f6df;
   }
 
+  /* FINAL TOWER */
+
   #${worldId} .fw40-building.final {
     grid-column: 1 / -1;
-    min-height: 175px;
+    min-height: 190px;
+    margin-top: 4px;
+    border: 3px solid #ffb9d4;
     background: linear-gradient(145deg,#fff0f6,#fff);
-    border-color: #ffb9d4;
+    box-shadow:
+      0 10px 0 #9e4b7b,
+      0 16px 25px #07183e55;
+  }
+
+  #${worldId} .fw40-building.final .fw40-building-roof {
+    left: 8%;
+    width: 84%;
+    height: 29px;
+    top: -17px;
+    background: linear-gradient(135deg,#ffb5d4,#ffe5a1,#f16da4);
   }
 
   #${worldId} .fw40-building.final .fw40-building-icon {
-    width: 76px;
-    height: 76px;
+    width: 83px;
+    height: 83px;
+    font-size: 48px;
+    background: linear-gradient(145deg,#ffe4a0,#fff,#ffc3e1);
+    box-shadow:
+      0 8px 0 #b66b9c,
+      0 0 22px #ffcf6d99,
+      inset 0 3px 7px #fff;
   }
 
   #${worldId} .fw40-building.final.ready {
     border-color: #ffe17c;
     box-shadow:
       0 0 0 3px #ffd36d,
-      0 8px 0 #9e4b7b,
-      0 0 27px #ffcf6d99;
-    animation: fw40FinalGlow 1.8s ease-in-out infinite alternate;
+      0 10px 0 #9e4b7b,
+      0 0 28px #ffcf6dcc;
+    animation: fw61FinalGlow 1.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes fw61FinalGlow {
+    from {
+      filter: brightness(1);
+      box-shadow: 0 0 0 2px #ffd36d,0 10px 0 #9e4b7b,0 0 12px #ffcf6d55;
+    }
+    to {
+      filter: brightness(1.08);
+      box-shadow: 0 0 0 4px #fff0a8,0 10px 0 #9e4b7b,0 0 30px #ffcf6d;
+    }
   }
 
   #${worldId} .fw40-building.final.locked {
     filter: saturate(.65);
-  }
-
-  @keyframes fw40FinalGlow {
-    from {
-      box-shadow: 0 0 0 2px #ffd36d,0 8px 0 #9e4b7b,0 0 12px #ffcf6d55;
-    }
-    to {
-      box-shadow: 0 0 0 4px #fff0a8,0 8px 0 #9e4b7b,0 0 28px #ffcf6d;
-    }
   }
 
   /* FOOTER */
@@ -752,7 +854,7 @@
     cursor: pointer;
   }
 
-  /* MESSAGE */
+  /* TOAST */
 
   #${worldId} .fw40-toast {
     position: fixed;
@@ -773,7 +875,7 @@
     font-weight: 900;
   }
 
-  /* SMALL SCREENS */
+  /* MOBILE */
 
   @media(max-width:370px) {
     #${worldId} {
@@ -782,19 +884,19 @@
     }
 
     #${worldId} .fw40-buildings {
-      gap: 12px 8px;
+      gap: 19px 9px;
     }
 
     #${worldId} .fw40-building {
-      min-height: 165px;
+      min-height: 175px;
       padding-left: 5px;
       padding-right: 5px;
     }
 
     #${worldId} .fw40-building-icon {
-      width: 67px;
-      height: 67px;
-      font-size: 38px;
+      width: 65px;
+      height: 65px;
+      font-size: 36px;
     }
 
     #${worldId} .fw40-hero {
@@ -869,11 +971,8 @@
         <small>آماده‌ای رازهای شهر را کشف کنی؟</small>
       </div>
 
-      <button
-        class="fw40-avatar-change"
-        type="button"
-        id="fw40-avatar-change"
-      >
+      <button class="fw40-avatar-change"
+        type="button" id="fw40-avatar-change">
         تغییر قهرمان
       </button>
     </section>
@@ -883,12 +982,10 @@
         <b id="fw40-score">۰</b>
         <small>امتیاز</small>
       </div>
-
       <div class="fw40-stat">
         <b id="fw40-completed">۰/۵</b>
         <small>مأموریت کامل</small>
       </div>
-
       <div class="fw40-stat">
         <b id="fw40-medals">۰</b>
         <small>نشان افتخار</small>
@@ -900,7 +997,6 @@
         <span>⭐ مسیر قهرمانی تو</span>
         <span id="fw40-percent">۰٪</span>
       </div>
-
       <div class="fw40-track">
         <div class="fw40-fill" id="fw40-fill"></div>
       </div>
@@ -919,7 +1015,7 @@
     <div class="fw40-footer">
       ✨ هر مأموریت، یک قدم تا قهرمانی!
       <br>
-      <strong>طراحی و توسعه: اندیشا</strong>
+      <strong>طراحی و توسعه: زهرا صفری پور</strong>
     </div>
 
     <button class="fw40-close" type="button" id="fw40-close">
@@ -947,11 +1043,15 @@
     button.style.setProperty("--fw-light", zone.light);
 
     button.innerHTML =
+      '<span class="fw40-building-roof"></span>' +
       '<span class="fw40-building-top"></span>' +
       '<span class="fw40-building-icon">' + zone.icon + '</span>' +
       '<strong>' + zone.name + '</strong>' +
       '<small>' + zone.desc + '</small>' +
-      '<span class="fw40-status">✨ آماده ماجراجویی</span>';
+      '<span class="fw40-status">✨ آماده ماجراجویی</span>' +
+      '<span class="fw40-building-windows" aria-hidden="true">' +
+        '<i></i><i></i><i></i>' +
+      '</span>';
 
     button.addEventListener("click", function () {
       enterZone(index);
@@ -1011,7 +1111,6 @@
         } else {
           status.textContent = "🔒 ابتدا چهار مأموریت دیگر را کامل کن";
         }
-
       }
 
     });
@@ -1052,9 +1151,7 @@
     toast.textContent = message;
     toast.style.display = "block";
 
-    if (toastTimer) {
-      clearTimeout(toastTimer);
-    }
+    if (toastTimer) clearTimeout(toastTimer);
 
     toastTimer = window.setTimeout(function () {
       toast.style.display = "none";
@@ -1226,9 +1323,7 @@
   window.addEventListener("pageshow", refreshWorld);
 
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) {
-      refreshWorld();
-    }
+    if (!document.hidden) refreshWorld();
   });
 
   /* ---------- Install ---------- */
@@ -1243,6 +1338,6 @@
   window.andishaEnterCityZone = enterZone;
   window.andishaRefreshFantasyWorld = refreshWorld;
 
-  console.log("ANDISHA FANTASY WORLD V4.0 READY");
+  console.log("ANDISHA FANTASY WORLD V6.1 READY");
 
 })();
