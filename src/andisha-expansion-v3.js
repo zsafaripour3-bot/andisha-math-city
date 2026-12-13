@@ -1,8 +1,8 @@
 
 /* =====================================================
-   ANDISHA SMART EXPANSION V3.1
-   Mobile Launcher Position Fix
-   حفظ کامل امکانات و اطلاعات قبلی
+   ANDISHA SMART EXPANSION V3.2
+   FIX: Mobile Launcher Overlap
+   حفظ امکانات، اطلاعات و ذخیره‌سازی قبلی
    ===================================================== */
 
 (function () {
@@ -109,30 +109,47 @@
 
   style.textContent = `
 
+    /* دکمه امکانات قهرمان */
     #andisha-v3-launcher {
-      position: fixed;
-      right: 10px;
-      bottom: calc(85px + env(safe-area-inset-bottom));
-      z-index: 100001;
+      position: relative !important;
+      display: block !important;
+
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      top: auto !important;
+
+      float: none !important;
+      transform: none !important;
+
+      z-index: 20;
+
+      margin: 18px 12px 25px auto;
 
       border: 2px solid #f5c75e;
-      border-radius: 14px;
+      border-radius: 16px;
+
       background: #142b52;
       color: white;
 
-      padding: 10px 12px;
-      font: bold 12px Tahoma, sans-serif;
+      padding: 12px 16px;
+
+      font: bold 13px Tahoma, sans-serif;
+
       box-shadow: 0 4px 16px #0004;
+
       cursor: pointer;
 
-      width: auto;
-      max-width: 44vw;
+      width: fit-content;
+      max-width: 85%;
+
       white-space: normal;
-      line-height: 1.7;
+      line-height: 1.8;
       text-align: center;
       box-sizing: border-box;
     }
 
+    /* پنجره امکانات */
     #andisha-v3-overlay {
       display: none;
       position: fixed;
@@ -140,6 +157,7 @@
       z-index: 100002;
 
       background: #07152bd9;
+
       padding: 12px;
       padding-bottom: max(12px, env(safe-area-inset-bottom));
 
@@ -150,6 +168,8 @@
 
     #andisha-v3-panel {
       max-width: 620px;
+      width: 100%;
+
       margin: 20px auto;
       padding: 18px;
 
@@ -173,9 +193,11 @@
       border: 0;
       border-radius: 11px;
       padding: 10px 13px;
+
       cursor: pointer;
       background: #244d80;
       color: white;
+
       margin: 4px;
     }
 
@@ -239,7 +261,6 @@
       }
 
       #andisha-v3-panel {
-        width: 100%;
         margin: 8px auto;
         padding: 13px;
         border-radius: 17px;
@@ -251,19 +272,17 @@
       }
 
       #andisha-v3-launcher {
-        right: 8px;
-        bottom: calc(85px + env(safe-area-inset-bottom));
-        max-width: 44vw;
-        padding: 9px 10px;
-        font-size: 11px;
+        margin: 16px 10px 24px auto;
+        max-width: 85%;
+        padding: 10px 14px;
+        font-size: 12px;
       }
     }
 
     @media (max-width: 360px) {
       #andisha-v3-launcher {
-        max-width: 42vw;
-        font-size: 10px;
-        padding: 8px;
+        font-size: 11px;
+        padding: 9px 12px;
       }
     }
 
@@ -736,6 +755,6 @@
 
   awardBadge("welcome");
 
-  console.log("Andisha Expansion V3.1 loaded successfully.");
+  console.log("Andisha Expansion V3.2 loaded successfully.");
 
 })();
