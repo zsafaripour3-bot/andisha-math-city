@@ -1,4 +1,10 @@
-/* ANDISHA EXPANSION V3 */
+
+/* =====================================================
+   ANDISHA SMART EXPANSION V3.1
+   Mobile Launcher Position Fix
+   حفظ کامل امکانات و اطلاعات قبلی
+   ===================================================== */
+
 (function () {
   "use strict";
 
@@ -19,7 +25,11 @@
   function loadData() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (!saved || typeof saved !== "object") return { ...defaultData };
+
+      if (!saved || typeof saved !== "object") {
+        return { ...defaultData };
+      }
+
       return {
         ...defaultData,
         ...saved,
@@ -90,90 +100,229 @@
     }
   ];
 
+  /* =========================
+     STYLE
+     ========================= */
+
   const style = document.createElement("style");
   style.id = "andishaExpansionV3Style";
+
   style.textContent = `
+
     #andisha-v3-launcher {
-      position:fixed; right:12px; bottom:15px; z-index:100001;
-      border:2px solid #f5c75e; border-radius:16px;
-      background:#142b52; color:white; padding:12px 15px;
-      font:bold 14px Tahoma; box-shadow:0 4px 16px #0004;
-      cursor:pointer;
-      max-width:48vw;
+      position: fixed;
+      right: 10px;
+      bottom: calc(85px + env(safe-area-inset-bottom));
+      z-index: 100001;
+
+      border: 2px solid #f5c75e;
+      border-radius: 14px;
+      background: #142b52;
+      color: white;
+
+      padding: 10px 12px;
+      font: bold 12px Tahoma, sans-serif;
+      box-shadow: 0 4px 16px #0004;
+      cursor: pointer;
+
+      width: auto;
+      max-width: 44vw;
+      white-space: normal;
+      line-height: 1.7;
+      text-align: center;
+      box-sizing: border-box;
     }
+
     #andisha-v3-overlay {
-      display:none; position:fixed; inset:0; z-index:100002;
-      background:#07152bd9; padding:12px;
-      padding-bottom:max(12px, env(safe-area-inset-bottom));
-      overflow:auto;
-      box-sizing:border-box; font-family:Tahoma,sans-serif;
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100002;
+
+      background: #07152bd9;
+      padding: 12px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+
+      overflow: auto;
+      box-sizing: border-box;
+      font-family: Tahoma, sans-serif;
     }
+
     #andisha-v3-panel {
-      max-width:620px; margin:20px auto; padding:18px;
-      border-radius:22px; background:#f7f9ff; color:#142b52;
-      box-shadow:0 10px 35px #0005; direction:rtl;
+      max-width: 620px;
+      margin: 20px auto;
+      padding: 18px;
+
+      border-radius: 22px;
+      background: #f7f9ff;
+      color: #142b52;
+
+      box-shadow: 0 10px 35px #0005;
+      direction: rtl;
+      box-sizing: border-box;
     }
+
     #andisha-v3-panel button,
     #andisha-v3-panel input,
     #andisha-v3-panel textarea {
-      font:14px Tahoma,sans-serif; box-sizing:border-box;
+      font: 14px Tahoma, sans-serif;
+      box-sizing: border-box;
     }
+
     #andisha-v3-panel button {
-      border:0; border-radius:11px; padding:10px 13px;
-      cursor:pointer; background:#244d80; color:white;
-      margin:4px;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 13px;
+      cursor: pointer;
+      background: #244d80;
+      color: white;
+      margin: 4px;
     }
+
     #andisha-v3-panel button:disabled {
-      opacity:.5; cursor:not-allowed;
+      opacity: .5;
+      cursor: not-allowed;
     }
+
     .andisha-v3-tabs {
-      display:flex; flex-wrap:wrap; gap:5px; margin:14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 14px 0;
     }
-    .andisha-v3-tabs button { flex:1; min-width:105px; }
+
+    .andisha-v3-tabs button {
+      flex: 1;
+      min-width: 105px;
+    }
+
     .andisha-v3-card {
-      background:white; border:1px solid #dce5f2;
-      border-radius:15px; padding:14px; margin:10px 0;
+      background: white;
+      border: 1px solid #dce5f2;
+      border-radius: 15px;
+      padding: 14px;
+      margin: 10px 0;
     }
+
     .andisha-v3-field {
-      width:100%; padding:12px; border:1px solid #b9c9df;
-      border-radius:10px; margin:7px 0; background:white;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #b9c9df;
+      border-radius: 10px;
+      margin: 7px 0;
+      background: white;
     }
-    .andisha-v3-muted { color:#64748b; font-size:12px; }
+
+    .andisha-v3-muted {
+      color: #64748b;
+      font-size: 12px;
+    }
+
     .andisha-v3-badge {
-      display:inline-block; padding:10px; margin:5px;
-      background:#fff3cd; border-radius:12px; font-size:25px;
+      display: inline-block;
+      padding: 10px;
+      margin: 5px;
+      background: #fff3cd;
+      border-radius: 12px;
+      font-size: 25px;
     }
+
     #andisha-v3-close {
-      float:left; background:#a83248;
+      float: left;
+      background: #a83248;
     }
+
+    @media (max-width: 480px) {
+      #andisha-v3-overlay {
+        padding: 8px;
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+      }
+
+      #andisha-v3-panel {
+        width: 100%;
+        margin: 8px auto;
+        padding: 13px;
+        border-radius: 17px;
+      }
+
+      .andisha-v3-tabs button {
+        min-width: 42%;
+        font-size: 12px !important;
+      }
+
+      #andisha-v3-launcher {
+        right: 8px;
+        bottom: calc(85px + env(safe-area-inset-bottom));
+        max-width: 44vw;
+        padding: 9px 10px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #andisha-v3-launcher {
+        max-width: 42vw;
+        font-size: 10px;
+        padding: 8px;
+      }
+    }
+
   `;
-  document.head.appendChild(style);
+
+  if (!document.getElementById("andishaExpansionV3Style")) {
+    document.head.appendChild(style);
+  }
+
+  /* =========================
+     LAUNCHER
+     ========================= */
 
   const launcher = document.createElement("button");
   launcher.id = "andisha-v3-launcher";
   launcher.type = "button";
   launcher.textContent = "🎒 امکانات قهرمان";
+
   document.body.appendChild(launcher);
+
+  /* =========================
+     OVERLAY
+     ========================= */
 
   const overlay = document.createElement("div");
   overlay.id = "andisha-v3-overlay";
+
   overlay.innerHTML = `
     <section id="andisha-v3-panel">
-      <button id="andisha-v3-close" type="button">بستن ✕</button>
+
+      <button id="andisha-v3-close" type="button">
+        بستن ✕
+      </button>
+
       <h2>🌟 آکادمی قهرمان اندیشا</h2>
-      <p class="andisha-v3-muted">پروفایل، نشان‌ها، یادداشت‌ها و تمرین‌های بیشتر</p>
+
+      <p class="andisha-v3-muted">
+        پروفایل، نشان‌ها، یادداشت‌ها و تمرین‌های بیشتر
+      </p>
+
       <div class="andisha-v3-tabs">
         <button data-v3-tab="profile">👤 پروفایل</button>
         <button data-v3-tab="badges">🏅 نشان‌ها</button>
         <button data-v3-tab="notes">📒 یادداشت‌ها</button>
         <button data-v3-tab="practice">🧠 تمرین‌ها</button>
       </div>
+
       <div id="andisha-v3-content"></div>
+
     </section>
   `;
+
   document.body.appendChild(overlay);
 
   const content = document.getElementById("andisha-v3-content");
+
+  /* =========================
+     TAB SYSTEM
+     ========================= */
 
   function showTab(tab) {
     if (tab === "profile") renderProfile();
@@ -182,27 +331,55 @@
     else if (tab === "practice") renderPractice();
   }
 
+  /* =========================
+     PROFILE
+     ========================= */
+
   function renderProfile() {
     content.innerHTML = `
       <div class="andisha-v3-card">
+
         <h3>👤 پروفایل قهرمان</h3>
-        <div style="font-size:48px;text-align:center">${safeText(data.avatar)}</div>
+
+        <div style="font-size:48px;text-align:center">
+          ${safeText(data.avatar)}
+        </div>
+
         <label>نام بازیکن</label>
-        <input class="andisha-v3-field" id="andisha-v3-name"
-          maxlength="30" value="${safeText(data.name)}">
+
+        <input
+          class="andisha-v3-field"
+          id="andisha-v3-name"
+          maxlength="30"
+          value="${safeText(data.name)}"
+        >
+
         <label>انتخاب آواتار</label>
+
         <div>
           ${["🧑‍🚀","👩‍🚀","🧑‍🎓","👩‍🎓","🦊","🐼","🐱","🤖"]
             .map(avatar => `
-              <button type="button" data-v3-avatar="${avatar}"
-                style="font-size:22px">${avatar}</button>
+              <button
+                type="button"
+                data-v3-avatar="${avatar}"
+                style="font-size:22px"
+              >${avatar}</button>
             `).join("")}
         </div>
-        <button type="button" data-v3-action="save-profile">ذخیره پروفایل 💾</button>
+
+        <button type="button" data-v3-action="save-profile">
+          ذخیره پروفایل 💾
+        </button>
+
       </div>
     `;
   }
-    function renderBadges() {
+
+  /* =========================
+     BADGES
+     ========================= */
+
+  function renderBadges() {
     const allBadges = [
       { id: "welcome", icon: "🌟", title: "قهرمان تازه‌وارد" },
       { id: "ex1", icon: "🛍️", title: "شکارچی تخفیف" },
@@ -216,78 +393,141 @@
 
     content.innerHTML = `
       <div class="andisha-v3-card">
+
         <h3>🎒 کوله‌پشتی نشان‌های من</h3>
+
         <p>تعداد نشان‌های دریافت‌شده: ${earned.length}</p>
+
         <div>
           ${allBadges.map(badge => `
-            <div class="andisha-v3-badge"
+            <div
+              class="andisha-v3-badge"
               title="${safeText(badge.title)}"
-              style="${earned.includes(badge.id) ? "" : "opacity:.2;filter:grayscale(1)"}">
+              style="${earned.includes(badge.id)
+                ? ""
+                : "opacity:.2;filter:grayscale(1)"}"
+            >
               ${badge.icon}
             </div>
           `).join("")}
         </div>
+
         <p class="andisha-v3-muted">
           با انجام تمرین‌ها نشان‌های تازه به دست بیاور.
         </p>
+
       </div>
     `;
   }
+
+  /* =========================
+     NOTES
+     ========================= */
 
   function renderNotes() {
     content.innerHTML = `
       <div class="andisha-v3-card">
+
         <h3>📒 دفتر یادداشت قهرمان</h3>
-        <textarea id="andisha-v3-note"
-          class="andisha-v3-field" rows="4"
-          maxlength="500" placeholder="ایده‌ها و نکته‌های ریاضی‌ات را بنویس..."></textarea>
+
+        <textarea
+          id="andisha-v3-note"
+          class="andisha-v3-field"
+          rows="4"
+          maxlength="500"
+          placeholder="ایده‌ها و نکته‌های ریاضی‌ات را بنویس..."
+        ></textarea>
+
         <button type="button" data-v3-action="add-note">
           ثبت یادداشت ✍️
         </button>
+
       </div>
+
       <div class="andisha-v3-card">
+
         <h3>یادداشت‌های من</h3>
-        ${data.notes.length ? data.notes.map((note, index) => `
-          <div class="andisha-v3-card">
-            <p>${safeText(note.text)}</p>
-            <small class="andisha-v3-muted">${safeText(note.date)}</small>
-            <button type="button" data-v3-action="delete-note"
-              data-v3-index="${index}">حذف</button>
-          </div>
-        `).join("") : "<p>هنوز یادداشتی ثبت نکرده‌ای.</p>"}
+
+        ${data.notes.length
+          ? data.notes.map((note, index) => `
+            <div class="andisha-v3-card">
+
+              <p>${safeText(note.text)}</p>
+
+              <small class="andisha-v3-muted">
+                ${safeText(note.date)}
+              </small>
+
+              <button
+                type="button"
+                data-v3-action="delete-note"
+                data-v3-index="${index}"
+              >حذف</button>
+
+            </div>
+          `).join("")
+          : "<p>هنوز یادداشتی ثبت نکرده‌ای.</p>"
+        }
+
       </div>
     `;
   }
 
+  /* =========================
+     PRACTICE
+     ========================= */
+
   function renderPractice() {
     content.innerHTML = `
       <div class="andisha-v3-card">
+
         <h3>🧠 تمرین‌های تکمیلی</h3>
+
         <p>برای دریافت نشان‌های جدید، تمرین‌ها را حل کن.</p>
+
         ${exercises.map((exercise, index) => {
           const done = data.completedExercises.includes(exercise.id);
+
           return `
             <div class="andisha-v3-card">
+
               <h4>${safeText(exercise.title)}</h4>
+
               <p>${safeText(exercise.question)}</p>
+
               ${exercise.options.map((option, optionIndex) => `
-                <button type="button"
+                <button
+                  type="button"
                   data-v3-action="answer"
                   data-v3-exercise="${index}"
                   data-v3-answer="${optionIndex}"
-                  ${done ? "disabled" : ""}>
+                  ${done ? "disabled" : ""}
+                >
                   ${safeText(option)}
                 </button>
               `).join("")}
-              <p class="andisha-v3-feedback" id="andisha-v3-feedback-${index}">
-                ${done ? "🎉 این تمرین را قبلاً حل کرده‌ای!" : "پاسخت را انتخاب کن."}
+
+              <p
+                class="andisha-v3-feedback"
+                id="andisha-v3-feedback-${index}"
+              >
+                ${done
+                  ? "🎉 این تمرین را قبلاً حل کرده‌ای!"
+                  : "پاسخت را انتخاب کن."
+                }
               </p>
+
             </div>
           `;
         }).join("")}
+
       </div>
     `;
   }
+
+  /* =========================
+     BADGE SYSTEM
+     ========================= */
 
   function awardBadge(id) {
     if (!data.badges.includes(id)) {
@@ -296,8 +536,13 @@
     }
   }
 
+  /* =========================
+     ANSWER HANDLER
+     ========================= */
+
   function handleAnswer(exerciseIndex, answerIndex) {
     const exercise = exercises[exerciseIndex];
+
     if (!exercise) return;
 
     if (data.completedExercises.includes(exercise.id)) return;
@@ -308,6 +553,7 @@
 
     if (answerIndex === exercise.answer) {
       data.completedExercises.push(exercise.id);
+
       awardBadge(exercise.id);
 
       if (data.completedExercises.length === exercises.length) {
@@ -319,27 +565,38 @@
       if (feedback) {
         feedback.innerHTML = `
           🎉 آفرین! پاسخ درست است.
+
           <p>${safeText(exercise.explanation)}</p>
+
           <strong>🏅 نشان جدید دریافت کردی!</strong>
         `;
       }
 
       content.querySelectorAll(
         '[data-v3-exercise="' + exerciseIndex + '"]'
-      ).forEach(button => button.disabled = true);
+      ).forEach(button => {
+        button.disabled = true;
+      });
 
     } else {
       if (feedback) {
-        feedback.textContent = "🌱 دوباره تلاش کن؛ یک بار دیگر فکر کن!";
+        feedback.textContent =
+          "🌱 دوباره تلاش کن؛ یک بار دیگر فکر کن!";
       }
     }
   }
 
+  /* =========================
+     ADD NOTE
+     ========================= */
+
   function addNote() {
     const input = document.getElementById("andisha-v3-note");
+
     if (!input) return;
 
     const value = input.value.trim();
+
     if (!value) {
       input.focus();
       return;
@@ -353,8 +610,14 @@
     saveData();
     renderNotes();
   }
-    function saveProfile() {
+
+  /* =========================
+     SAVE PROFILE
+     ========================= */
+
+  function saveProfile() {
     const input = document.getElementById("andisha-v3-name");
+
     if (!input) return;
 
     const name = input.value.trim();
@@ -365,24 +628,42 @@
     }
 
     data.name = name.slice(0, 30);
+
     saveData();
     renderProfile();
   }
 
+  /* =========================
+     DELETE NOTE
+     ========================= */
+
   function deleteNote(index) {
-    if (!Number.isInteger(index) || index < 0 || index >= data.notes.length) {
+    if (
+      !Number.isInteger(index) ||
+      index < 0 ||
+      index >= data.notes.length
+    ) {
       return;
     }
 
     data.notes.splice(index, 1);
+
     saveData();
     renderNotes();
   }
+
+  /* =========================
+     OPEN PANEL
+     ========================= */
 
   launcher.addEventListener("click", function () {
     overlay.style.display = "block";
     showTab("profile");
   });
+
+  /* =========================
+     CLOSE PANEL
+     ========================= */
 
   overlay.addEventListener("click", function (event) {
     if (event.target === overlay) {
@@ -395,8 +676,13 @@
       overlay.style.display = "none";
     });
 
+  /* =========================
+     PANEL ACTIONS
+     ========================= */
+
   overlay.addEventListener("click", function (event) {
     const button = event.target.closest("button");
+
     if (!button) return;
 
     if (button.dataset.v3Tab) {
@@ -406,6 +692,7 @@
 
     if (button.dataset.v3Avatar) {
       data.avatar = button.dataset.v3Avatar;
+
       saveData();
       renderProfile();
       return;
@@ -433,13 +720,22 @@
     }
   });
 
+  /* =========================
+     ESCAPE KEY
+     ========================= */
+
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       overlay.style.display = "none";
     }
   });
 
+  /* =========================
+     INITIAL BADGE
+     ========================= */
+
   awardBadge("welcome");
 
-  console.log("Andisha Expansion V3 loaded successfully.");
+  console.log("Andisha Expansion V3.1 loaded successfully.");
+
 })();
