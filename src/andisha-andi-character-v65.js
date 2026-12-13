@@ -5,6 +5,7 @@
    ANDISHA ANDI CHARACTER V6.5
    Original 3D Andi Character
    Compatible with City Life V5.5 + Hero Custom V6.4
+   Correct image path: assets/audio/assets/andi/
    ===================================================== */
 
 (function () {
@@ -20,7 +21,9 @@
   window.__ANDISHA_ANDI_CHARACTER_V65__ = true;
 
   const IMAGE_PATH =
-    "./assets/andi/andi_transparent_background-1.png";
+    "./assets/audio/assets/andi/andi_transparent_background-1.png";
+
+  /* ---------- Styles ---------- */
 
   const style = document.createElement("style");
   style.id = "andisha-andi-character-v65-style";
@@ -55,6 +58,8 @@
     document.head.appendChild(style);
   }
 
+  /* ---------- Avatar selection ---------- */
+
   function getAvatarIndex() {
     try {
       const value = localStorage.getItem("andishaFantasyAvatar");
@@ -68,6 +73,8 @@
       return 0;
     }
   }
+
+  /* ---------- Show original Andi ---------- */
 
   function showAndi() {
     if (getAvatarIndex() !== 0) return;
@@ -85,13 +92,22 @@
     image.alt = "اندی، قهرمان شهر هوشمند اندیشا";
     image.draggable = false;
 
+    image.addEventListener("load", function () {
+      console.log("ANDISHA V6.5: Andi image loaded.");
+    });
+
     image.addEventListener("error", function () {
-      console.warn("ANDISHA V6.5: Andi image could not load.");
+      console.error(
+        "ANDISHA V6.5: Image not found:",
+        IMAGE_PATH
+      );
     });
 
     hero.replaceChildren(image);
     hero.setAttribute("aria-label", "اندی، قهرمان اندیشا");
   }
+
+  /* ---------- Synchronize character ---------- */
 
   function syncCharacter() {
     if (getAvatarIndex() === 0) {
@@ -112,6 +128,8 @@
   window.addEventListener("pageshow", syncCharacter);
 
   window.andishaAndiCharacterV65Refresh = syncCharacter;
+
+  /* ---------- Start ---------- */
 
   syncCharacter();
 
