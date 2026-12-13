@@ -2,13 +2,13 @@
 "use strict";
 
 /* =====================================================
-   ANDISHA HERO CUSTOM V6.3
-   Ava & Andy + Outfit + Companion
-   Independent extension - keeps V5.5 movement intact
+   ANDISHA HERO CUSTOM V6.4
+   Store-connected edition
+   Preserves V6.3 customization and V5.5 movement
    ===================================================== */
 
 (function () {
-  if (window.__ANDISHA_HERO_CUSTOM_V63__) return;
+  if (window.__ANDISHA_HERO_CUSTOM_V64__) return;
 
   const world = document.getElementById("andisha-fantasy-world");
   const hero = document.getElementById("andisha-city-hero-v51");
@@ -18,11 +18,11 @@
     world.querySelector(".fw40-island");
 
   if (!world || !hero || !buildingsArea || !island) {
-    console.warn("ANDISHA V6.3: Hero or fantasy world not found.");
+    console.warn("ANDISHA V6.4: Hero or fantasy world not found.");
     return;
   }
 
-  window.__ANDISHA_HERO_CUSTOM_V63__ = true;
+  window.__ANDISHA_HERO_CUSTOM_V64__ = true;
 
   const AVATARS = [
     { name: "اندی", emoji: "🧑‍🚀", index: 0 },
@@ -56,14 +56,16 @@
   };
 
   let selectedAvatar = 0;
-  let selectedOutfit = 0;
-  let selectedCompanion = 0;
+  let selectedOutfit = 4;
+  let selectedCompanion = 5;
 
   function readNumber(key, fallback, max) {
     try {
-      const value = Number(localStorage.getItem(key));
+      const raw = localStorage.getItem(key);
+      const value = Number(raw);
+
       if (
-        localStorage.getItem(key) !== null &&
+        raw !== null &&
         Number.isInteger(value) &&
         value >= 0 &&
         value < max
@@ -79,22 +81,20 @@
     try {
       localStorage.setItem(key, String(value));
     } catch (error) {
-      console.warn("ANDISHA V6.3: Could not save selection.");
+      console.warn("ANDISHA V6.4: Could not save selection.");
     }
   }
 
   selectedAvatar = readNumber(KEYS.avatar, 0, AVATARS.length);
   selectedOutfit = readNumber(KEYS.outfit, 4, OUTFITS.length);
   selectedCompanion = readNumber(
-    KEYS.companion,
-    5,
-    COMPANIONS.length
+    KEYS.companion, 5, COMPANIONS.length
   );
 
   /* ---------- Styles ---------- */
 
   const style = document.createElement("style");
-  style.id = "andisha-hero-custom-v63-style";
+  style.id = "andisha-hero-custom-v64-style";
 
   style.textContent = `
     #andisha-v63-customizer {
@@ -121,10 +121,6 @@
       font-weight: 1000;
       cursor: pointer;
       box-shadow: 0 4px 12px #17234a33;
-    }
-
-    #andisha-v63-toggle:active {
-      transform: scale(.98);
     }
 
     #andisha-v63-options {
@@ -181,6 +177,11 @@
       box-shadow: 0 0 12px #ffe28a44;
     }
 
+    .v63-choice.locked {
+      opacity: .78;
+      border-style: dashed;
+    }
+
     .v63-choice:active {
       transform: scale(.96);
     }
@@ -199,6 +200,13 @@
       line-height: 1.5;
     }
 
+    .v63-lock-label {
+      display: block;
+      margin-top: 3px;
+      color: #ffe69a;
+      font-size: 9px;
+    }
+
     #andisha-v63-preview {
       margin-top: 12px;
       padding: 10px;
@@ -209,12 +217,6 @@
       font-size: 12px;
       font-weight: 900;
     }
-
-    #andisha-v63-preview strong {
-      color: #ffe69a;
-    }
-
-    /* Outfit and companion stay near the moving hero */
 
     #andisha-v63-outfit,
     #andisha-v63-companion {
@@ -267,7 +269,9 @@
     }
   `;
 
-  document.head.appendChild(style);
+  if (!document.getElementById(style.id)) {
+    document.head.appendChild(style);
+  }
 
   /* ---------- Hero decorations ---------- */
 
@@ -289,16 +293,25 @@
     companionDisplay.style.top = hero.style.top || "88%";
   }
 
+  function isOwned(type, index) {
+    if (type !== "outfit" && type !== "companion") {
+      return true;
+    }
+
+    if (typeof window.andishaStoreIsOwnedV64 !== "function") {
+      return true;
+    }
+
+    return window.andishaStoreIsOwnedV64(type, index);
+  }
+
   function applySelections() {
     const avatar = AVATARS[selectedAvatar];
     const outfit = OUTFITS[selectedOutfit];
     const companion = COMPANIONS[selectedCompanion];
 
     hero.textContent = avatar.emoji;
-    hero.setAttribute(
-      "aria-label",
-      "قهرمان " + avatar.name
-    );
+    hero.setAttribute("aria-label", "قهرمان " + avatar.name);
 
     outfitDisplay.textContent = outfit.emoji;
     companionDisplay.textContent = companion.emoji;
@@ -317,28 +330,15 @@
   toggle.id = "andisha-v63-toggle";
   toggle.type = "button";
   toggle.textContent = "🎨 شخصی‌سازی آوا و اندی";
+  toggle.setAttribute("aria-expanded", "false");
 
   const options = document.createElement("div");
   options.id = "andisha-v63-options";
   options.hidden = true;
 
-  const avatarSection = makeSection(
-    "🧑‍🚀 انتخاب قهرمان",
-    AVATARS,
-    "avatar"
-  );
-
-  const outfitSection = makeSection(
-    "👑 انتخاب لباس و ظاهر",
-    OUTFITS,
-    "outfit"
-  );
-
-  const companionSection = makeSection(
-    "🐾 انتخاب همراه",
-    COMPANIONS,
-    "companion"
-  );
+  const avatarSection = makeSection("🧑‍🚀 انتخاب قهرمان", AVATARS, "avatar");
+  const outfitSection = makeSection("👑 انتخاب لباس و ظاهر", OUTFITS, "outfit");
+  const companionSection = makeSection("🐾 انتخاب همراه", COMPANIONS, "companion");
 
   const preview = document.createElement("div");
   preview.id = "andisha-v63-preview";
@@ -350,7 +350,6 @@
 
   customizer.appendChild(toggle);
   customizer.appendChild(options);
-
   island.appendChild(customizer);
 
   function makeSection(title, items, type) {
@@ -382,6 +381,17 @@
 
       button.appendChild(emoji);
       button.appendChild(name);
+
+      if (type !== "avatar" && !isOwned(type, index)) {
+        button.classList.add("locked");
+
+        const lock = document.createElement("span");
+        lock.className = "v63-lock-label";
+        lock.textContent = "🔒 خرید از فروشگاه";
+
+        button.appendChild(lock);
+      }
+
       list.appendChild(button);
     });
 
@@ -391,7 +401,7 @@
     return section;
   }
 
-  /* ---------- Selection ---------- */
+  /* ---------- Selection display ---------- */
 
   function updateSelectedButtons() {
     const selected = {
@@ -400,19 +410,32 @@
       companion: selectedCompanion
     };
 
-    options.querySelectorAll(".v63-choice").forEach(
-      function (button) {
-        const type = button.dataset.type;
-        const index = Number(button.dataset.index);
-        const active = selected[type] === index;
+    options.querySelectorAll(".v63-choice").forEach(function (button) {
+      const type = button.dataset.type;
+      const index = Number(button.dataset.index);
+      const active = selected[type] === index;
 
-        button.classList.toggle("selected", active);
-        button.setAttribute(
-          "aria-pressed",
-          active ? "true" : "false"
-        );
+      button.classList.toggle("selected", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+
+      if (type !== "avatar") {
+        const locked = !isOwned(type, index);
+        button.classList.toggle("locked", locked);
+
+        let lock = button.querySelector(".v63-lock-label");
+
+        if (locked && !lock) {
+          lock = document.createElement("span");
+          lock.className = "v63-lock-label";
+          lock.textContent = "🔒 خرید از فروشگاه";
+          button.appendChild(lock);
+        }
+
+        if (!locked && lock) {
+          lock.remove();
+        }
       }
-    );
+    });
   }
 
   function updatePreview() {
@@ -421,11 +444,12 @@
     const companion = COMPANIONS[selectedCompanion];
 
     preview.textContent =
-      "قهرمان تو: " +
-      avatar.name + " " + avatar.emoji +
+      "قهرمان تو: " + avatar.name + " " + avatar.emoji +
       " | ظاهر: " + (outfit.emoji || "عادی") +
       " | همراه: " + (companion.emoji || "بدون همراه");
   }
+
+  /* ---------- Click handling ---------- */
 
   options.addEventListener("click", function (event) {
     const button = event.target.closest(".v63-choice");
@@ -439,23 +463,41 @@
     if (type === "avatar" && AVATARS[index]) {
       selectedAvatar = index;
       save(KEYS.avatar, index);
+      applySelections();
+      return;
     }
 
     if (type === "outfit" && OUTFITS[index]) {
+      if (!isOwned(type, index)) {
+        if (typeof window.andishaStoreOpenV64 === "function") {
+          window.andishaStoreOpenV64(type, index);
+        }
+        return;
+      }
+
       selectedOutfit = index;
       save(KEYS.outfit, index);
+      applySelections();
+      return;
     }
 
     if (type === "companion" && COMPANIONS[index]) {
+      if (!isOwned(type, index)) {
+        if (typeof window.andishaStoreOpenV64 === "function") {
+          window.andishaStoreOpenV64(type, index);
+        }
+        return;
+      }
+
       selectedCompanion = index;
       save(KEYS.companion, index);
+      applySelections();
     }
-
-    applySelections();
   });
 
   toggle.addEventListener("click", function () {
     options.hidden = !options.hidden;
+
     toggle.setAttribute(
       "aria-expanded",
       options.hidden ? "false" : "true"
@@ -466,11 +508,9 @@
       : "✖ بستن شخصی‌سازی";
   });
 
-  /* ---------- Keep overlays aligned with moving hero ---------- */
+  /* ---------- Keep overlays aligned ---------- */
 
-  const heroObserver = new MutationObserver(function () {
-    syncDecorations();
-  });
+  const heroObserver = new MutationObserver(syncDecorations);
 
   heroObserver.observe(hero, {
     attributes: true,
@@ -485,38 +525,44 @@
       event.key === KEYS.outfit ||
       event.key === KEYS.companion
     ) {
-      selectedAvatar = readNumber(
-        KEYS.avatar, 0, AVATARS.length
-      );
-      selectedOutfit = readNumber(
-        KEYS.outfit, 4, OUTFITS.length
-      );
-      selectedCompanion = readNumber(
-        KEYS.companion, 5, COMPANIONS.length
-      );
-
-      applySelections();
+      refresh();
     }
+  });
+
+  /* ---------- Store purchase event ---------- */
+
+  window.addEventListener("andisha-store-updated-v64", function (event) {
+    const detail = event.detail || {};
+
+    if (detail.type === "outfit") {
+      selectedOutfit = detail.index;
+      save(KEYS.outfit, detail.index);
+    }
+
+    if (detail.type === "companion") {
+      selectedCompanion = detail.index;
+      save(KEYS.companion, detail.index);
+    }
+
+    refresh();
   });
 
   /* ---------- Public refresh ---------- */
 
-  window.andishaHeroCustomV63Refresh = function () {
-    selectedAvatar = readNumber(
-      KEYS.avatar, 0, AVATARS.length
-    );
-    selectedOutfit = readNumber(
-      KEYS.outfit, 4, OUTFITS.length
-    );
+  function refresh() {
+    selectedAvatar = readNumber(KEYS.avatar, 0, AVATARS.length);
+    selectedOutfit = readNumber(KEYS.outfit, 4, OUTFITS.length);
     selectedCompanion = readNumber(
       KEYS.companion, 5, COMPANIONS.length
     );
 
     applySelections();
-  };
+  }
+
+  window.andishaHeroCustomV63Refresh = refresh;
 
   applySelections();
 
-  console.log("ANDISHA HERO CUSTOM V6.3 READY");
+  console.log("ANDISHA HERO CUSTOM V6.4 READY");
 
 })();
