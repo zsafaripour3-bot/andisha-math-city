@@ -1,56 +1,72 @@
 
 /* =====================================================
-   ANDISHA FLOATING CONTROLS V1.2
-   شناسایی مستقل دکمه‌ها
-   انتقال به انتهای صفحه
-   حفظ عملکرد نسخه‌های قبلی
+   ANDISHA FLOATING CONTROLS V1.3
+   اصلاح جایگاه بدون انتقال دکمه‌ها به والد جدید
+   حفظ عملکرد موسیقی و امکانات قهرمان
    ===================================================== */
 
 (function () {
   "use strict";
 
-  if (window.__ANDISHA_FLOATING_CONTROLS_V12__) return;
-  window.__ANDISHA_FLOATING_CONTROLS_V12__ = true;
+  if (window.__ANDISHA_FLOATING_CONTROLS_V13__) return;
+  window.__ANDISHA_FLOATING_CONTROLS_V13__ = true;
 
-  const STYLE_ID = "andisha-floating-controls-style";
-  const DOCK_ID = "andisha-controls-dock";
+  const STYLE_ID = "andisha-floating-controls-v13-style";
 
-  function createDock() {
-    let dock = document.getElementById(DOCK_ID);
-
-    if (!dock) {
-      dock = document.createElement("div");
-      dock.id = DOCK_ID;
-      dock.setAttribute("dir", "rtl");
-      document.body.appendChild(dock);
-    }
-
-    return dock;
-  }
-
-  function arrangeControls() {
+  function restoreAndArrange() {
     const launcher = document.getElementById("andisha-v3-launcher");
     const bubble = document.getElementById("andishaMusicBubble");
     const panel = document.getElementById("andishaMusicStudio");
+    const oldDock = document.getElementById("andisha-controls-dock");
 
-    if (!launcher && !bubble && !panel) return;
-
-    const dock = createDock();
-
-    if (launcher && launcher.parentElement !== dock) {
-      dock.appendChild(launcher);
+    // بازگرداندن دکمه‌ها به body
+    if (launcher && launcher.parentElement !== document.body) {
+      document.body.appendChild(launcher);
     }
 
-    if (bubble && bubble.parentElement !== dock) {
-      dock.appendChild(bubble);
+    if (bubble && bubble.parentElement !== document.body) {
+      document.body.appendChild(bubble);
     }
 
+    // حذف نوار قبلی
+    if (oldDock && oldDock.children.length === 0) {
+      oldDock.remove();
+    }
+
+    // امکانات قهرمان: گوشه پایین راست
+    if (launcher) {
+      launcher.style.setProperty("position", "fixed", "important");
+      launcher.style.setProperty("right", "12px", "important");
+      launcher.style.setProperty("left", "auto", "important");
+      launcher.style.setProperty(
+        "bottom",
+        "calc(82px + env(safe-area-inset-bottom))",
+        "important"
+      );
+      launcher.style.setProperty("top", "auto", "important");
+      launcher.style.setProperty("z-index", "100001", "important");
+      launcher.style.setProperty("max-width", "46vw", "important");
+      launcher.style.setProperty("box-sizing", "border-box", "important");
+    }
+
+    // موسیقی: گوشه پایین چپ
+    if (bubble) {
+      bubble.style.setProperty("position", "fixed", "important");
+      bubble.style.setProperty("left", "12px", "important");
+      bubble.style.setProperty("right", "auto", "important");
+      bubble.style.setProperty(
+        "bottom",
+        "calc(82px + env(safe-area-inset-bottom))",
+        "important"
+      );
+      bubble.style.setProperty("top", "auto", "important");
+      bubble.style.setProperty("z-index", "100001", "important");
+      bubble.style.setProperty("width", "52px", "important");
+      bubble.style.setProperty("height", "52px", "important");
+    }
+
+    // موقعیت انتخابی پنل موسیقی را تغییر نمی‌دهیم.
     if (panel) {
-      panel.style.setProperty("position", "fixed", "important");
-      panel.style.setProperty("left", "10px", "important");
-      panel.style.setProperty("right", "auto", "important");
-      panel.style.setProperty("bottom", "82px", "important");
-      panel.style.setProperty("top", "auto", "important");
       panel.style.setProperty("z-index", "100000", "important");
       panel.style.setProperty("max-height", "65vh", "important");
       panel.style.setProperty("overflow-y", "auto", "important");
@@ -64,83 +80,23 @@
     style.id = STYLE_ID;
 
     style.textContent = `
-      #andisha-controls-dock {
-        position: relative !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-        gap: 10px !important;
-
-        width: max-content !important;
-        max-width: calc(100vw - 24px) !important;
-
-        margin: 22px auto 28px !important;
-        padding: 8px 10px !important;
-
-        border: 1px solid #f5c75e !important;
-        border-radius: 20px !important;
-        background: rgba(20,43,82,.96) !important;
-        box-shadow: 0 5px 20px #0006 !important;
-
-        box-sizing: border-box !important;
-        z-index: 20 !important;
-      }
-
-      #andisha-controls-dock #andisha-v3-launcher {
-        position: static !important;
-        display: block !important;
-        float: none !important;
-        transform: none !important;
-
-        width: auto !important;
-        max-width: 190px !important;
-        min-height: 44px !important;
-
-        margin: 0 !important;
-        padding: 9px 13px !important;
-
-        border: 1px solid #f5c75e !important;
-        border-radius: 13px !important;
-        background: #244d80 !important;
-        color: white !important;
-
-        font: bold 12px Tahoma, sans-serif !important;
+      #andisha-v3-launcher {
+        font-family: Tahoma, sans-serif !important;
         line-height: 1.7 !important;
         white-space: normal !important;
         text-align: center !important;
       }
 
-      #andisha-controls-dock #andishaMusicBubble {
-        position: static !important;
-        flex: 0 0 44px !important;
-
-        width: 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
+      #andishaMusicBubble {
         border: 2px solid #f5c75e !important;
         border-radius: 50% !important;
         background: #142b52 !important;
         color: #ffe18a !important;
-        font-size: 21px !important;
-        line-height: 1 !important;
+        box-shadow: 0 5px 18px #0006 !important;
       }
 
-      @media (max-width: 380px) {
-        #andisha-controls-dock {
-          gap: 7px !important;
-          padding: 6px 8px !important;
-        }
-
-        #andisha-controls-dock #andisha-v3-launcher {
-          max-width: 160px !important;
-          font-size: 11px !important;
-        }
+      #andisha-v3-overlay {
+        z-index: 100002 !important;
       }
     `;
 
@@ -148,10 +104,10 @@
   }
 
   addStyles();
-  arrangeControls();
+  restoreAndArrange();
 
   const observer = new MutationObserver(function () {
-    arrangeControls();
+    restoreAndArrange();
   });
 
   observer.observe(document.body, {
@@ -159,6 +115,6 @@
     subtree: true
   });
 
-  console.log("ANDISHA FLOATING CONTROLS V1.2 READY");
+  console.log("ANDISHA FLOATING CONTROLS V1.3 READY");
 
 })();
