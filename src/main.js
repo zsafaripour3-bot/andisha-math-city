@@ -4,7 +4,7 @@
 /* ============================================
    🏙️ ANDISHA SMART CITY
    MAIN.JS - STABLE UNIFIED VERSION 2
-   اصلاح سیستم مأموریت‌ها، امتیاز و صدا
+   MUSIC STUDIO V7.3
    ============================================ */
 
 (function () {
@@ -823,7 +823,8 @@
 
         <h3>🌟 نشان طلایی قهرمانی مبارک!</h3>
 
-        <button data-action="replay" data-zone-name="tower">
+        <button data-action="replay"
+          data-zone-name="tower">
           🔄 تمرین دوباره برج
         </button>
 
@@ -1134,15 +1135,16 @@
   showWelcome();
 
   /* ============================================
-     🎵 ANDISHA UNIFIED MUSIC STUDIO V7.2
+     🎵 ANDISHA UNIFIED MUSIC STUDIO V7.3
      مدیریت تک‌کاناله موسیقی و بازخورد
+     اصلاح هماهنگی دکمه روشن و خاموش
      ============================================ */
 
   (function () {
     "use strict";
 
-    if (window.__andishaUnifiedStudioV72) return;
-    window.__andishaUnifiedStudioV72 = true;
+    if (window.__andishaUnifiedStudioV73) return;
+    window.__andishaUnifiedStudioV73 = true;
 
     const MUSIC_KEY = "andishaMusic";
     const TRACK_KEY = "andishaTrack";
@@ -1215,7 +1217,6 @@
     let resumePhoneAfterFeedback = false;
 
     let feedbackTimer = null;
-    let voiceSession = 0;
 
     const activeOscillators = new Set();
 
@@ -1419,8 +1420,6 @@
        ======================================== */
 
     function beforeVoice() {
-      voiceSession++;
-
       if (!voiceActive) {
         resumeMusicAfterVoice =
           resumeMusicAfterVoice || !!timer;
@@ -1469,7 +1468,6 @@
        ======================================== */
 
     function playFeedback(correct) {
-      // صدای راهنما همیشه اولویت دارد.
       if (voiceActive) return;
 
       if (feedbackBusy) {
@@ -1641,9 +1639,7 @@
         </button>
       </div>
 
-      <button id="andishaMusicToggle" type="button">
-        ${enabled ? "🔇 خاموش کردن موسیقی" : "🎶 روشن کردن موسیقی"}
-      </button>
+      <button id="andishaMusicToggle" type="button"></button>
 
       <select id="andishaTrack"
         aria-label="انتخاب موسیقی"
@@ -1756,6 +1752,23 @@
     positionSelect.value = panelPosition;
 
     /* ========================================
+       اصلاح اصلی نوشته دکمه
+       ======================================== */
+
+    function updateToggleButton() {
+      toggle.textContent = enabled
+        ? "🔇 خاموش کردن موسیقی"
+        : "🎶 روشن کردن موسیقی";
+
+      toggle.setAttribute(
+        "aria-pressed",
+        enabled ? "true" : "false"
+      );
+    }
+
+    updateToggleButton();
+
+    /* ========================================
        موقعیت پنل و حباب
        ======================================== */
 
@@ -1833,9 +1846,7 @@
       storageSet(MUSIC_KEY, enabled);
       storageSet("andishaMusicEnabled", enabled);
 
-      toggle.textContent = enabled
-        ? "🔇 خاموش کردن موسیقی"
-        : "🎶 روشن کردن موسیقی";
+      updateToggleButton();
 
       if (enabled) {
         if (!voiceActive && !feedbackBusy) {
@@ -1847,6 +1858,12 @@
 
         resumeMusicAfterVoice = false;
         resumeMusicAfterFeedback = false;
+      }
+
+      if (status) {
+        status.textContent = enabled
+          ? "🎵 موسیقی روشن شد."
+          : "🔇 موسیقی خاموش شد.";
       }
     });
 
@@ -2021,11 +2038,7 @@
       }
     });
 
-    if (enabled) {
-      toggle.textContent = "🔇 خاموش کردن موسیقی";
-    }
-
-    console.log("ANDISHA UNIFIED MUSIC STUDIO V7.2 READY");
+    console.log("ANDISHA UNIFIED MUSIC STUDIO V7.3 READY");
 
   })();
 
