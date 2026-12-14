@@ -1,16 +1,15 @@
 
 /* =====================================================
-   ANDISHA FLOATING CONTROLS V2.1
-   Bottom Dock - Normal Document Flow
-   بدون پوشاندن محتوا
-   حفظ عملکرد امکانات قهرمان و موسیقی
+   ANDISHA FLOATING CONTROLS V2.2
+   FIX: Place controls INSIDE fantasy world
+   Preserve music, hero features and game progress
    ===================================================== */
 
 (function () {
   "use strict";
 
-  if (window.__ANDISHA_FLOATING_CONTROLS_V21__) return;
-  window.__ANDISHA_FLOATING_CONTROLS_V21__ = true;
+  if (window.__ANDISHA_FLOATING_CONTROLS_V22__) return;
+  window.__ANDISHA_FLOATING_CONTROLS_V22__ = true;
 
   const DOCK_ID = "andisha-controls-dock";
   const STYLE_ID = "andisha-controls-dock-style";
@@ -22,53 +21,40 @@
     style.id = STYLE_ID;
 
     style.textContent = `
-      /* فضای پایانی محتوای اصلی */
-      #app {
-        padding-bottom: 24px !important;
-      }
-
-      /* نوار کنترل در جریان عادی صفحه */
       #${DOCK_ID} {
         position: relative !important;
-        inset: auto !important;
-        transform: none !important;
-
+        z-index: 40 !important;
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: wrap !important;
         align-items: center !important;
         justify-content: center !important;
-
         direction: rtl !important;
         gap: 10px !important;
 
-        width: calc(100% - 24px) !important;
+        width: calc(100% - 20px) !important;
         max-width: 430px !important;
         min-height: 66px !important;
 
-        margin: 20px auto 28px !important;
-        padding: 9px 12px !important;
+        margin: 20px auto 24px !important;
+        padding: 10px 12px !important;
 
         background: rgba(20, 43, 82, .97) !important;
         border: 1px solid #f5c75e !important;
         border-radius: 20px !important;
-
         box-shadow: 0 5px 20px #0006 !important;
-        box-sizing: border-box !important;
 
-        z-index: 30 !important;
+        box-sizing: border-box !important;
       }
 
-      /* دکمه امکانات قهرمان */
       #${DOCK_ID} #andisha-v3-launcher {
         position: static !important;
         inset: auto !important;
         float: none !important;
         transform: none !important;
-
         display: block !important;
-        flex: 1 1 180px !important;
 
+        flex: 1 1 180px !important;
         width: auto !important;
         max-width: 230px !important;
         min-height: 46px !important;
@@ -78,7 +64,6 @@
 
         border: 2px solid #f5c75e !important;
         border-radius: 13px !important;
-
         background: #244d80 !important;
         color: #fff !important;
 
@@ -86,18 +71,15 @@
         line-height: 1.7 !important;
         text-align: center !important;
         white-space: normal !important;
-
         box-sizing: border-box !important;
       }
 
-      /* دکمه موسیقی */
       #${DOCK_ID} #andishaMusicBubble {
         position: static !important;
         inset: auto !important;
         transform: none !important;
 
         flex: 0 0 48px !important;
-
         width: 48px !important;
         height: 48px !important;
         min-height: 48px !important;
@@ -107,21 +89,17 @@
 
         border: 2px solid #f5c75e !important;
         border-radius: 50% !important;
-
         background: #142b52 !important;
         color: #ffe18a !important;
-
         font-size: 22px !important;
         box-sizing: border-box !important;
       }
 
-      /* پنل موسیقی مستقل باقی می‌ماند */
       #andishaMusicStudio {
         z-index: 100000 !important;
         max-width: calc(100vw - 20px) !important;
       }
 
-      /* پنجره امکانات بالاتر از سایر لایه‌ها */
       #andisha-v3-overlay {
         z-index: 100002 !important;
       }
@@ -143,9 +121,11 @@
   }
 
   function setupDock() {
+    const world = document.getElementById("andisha-fantasy-world");
     const launcher = document.getElementById("andisha-v3-launcher");
     const bubble = document.getElementById("andishaMusicBubble");
 
+    if (!world) return false;
     if (!launcher && !bubble) return false;
 
     let dock = document.getElementById(DOCK_ID);
@@ -155,9 +135,19 @@
       dock.id = DOCK_ID;
       dock.setAttribute("dir", "rtl");
       dock.setAttribute("aria-label", "کنترل‌های اندیشا");
+    }
 
-      // نوار بعد از محتوای اصلی قرار می‌گیرد.
-      document.body.appendChild(dock);
+    /* نوار داخل لایه شهرک قرار می‌گیرد،
+       پس زیر شهرک پنهان نمی‌شود. */
+
+    if (dock.parentElement !== world) {
+      const closeButton = world.querySelector("#fw40-close");
+
+      if (closeButton) {
+        closeButton.insertAdjacentElement("afterend", dock);
+      } else {
+        world.appendChild(dock);
+      }
     }
 
     if (launcher && launcher.parentElement !== dock) {
@@ -169,6 +159,7 @@
     }
 
     return !!(
+      world.contains(dock) &&
       document.getElementById("andisha-v3-launcher") &&
       document.getElementById("andishaMusicBubble")
     );
@@ -176,8 +167,6 @@
 
   addStyles();
 
-  // اسکریپت در انتهای index اجرا می‌شود؛
-  // بنابراین معمولاً هر دو دکمه از قبل ساخته شده‌اند.
   if (!setupDock()) {
     const observer = new MutationObserver(function () {
       if (setupDock()) {
@@ -192,9 +181,10 @@
 
     window.setTimeout(function () {
       observer.disconnect();
-    }, 10000);
+      setupDock();
+    }, 15000);
   }
 
-  console.log("ANDISHA FLOATING CONTROLS V2.1 READY");
+  console.log("ANDISHA FLOATING CONTROLS V2.2 READY");
 
 })();
